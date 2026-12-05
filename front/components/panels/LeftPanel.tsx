@@ -2,8 +2,8 @@ import NovaChat from "@/components/panels/NovaChat";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Mail, Link as LinkIcon } from "lucide-react";
 import Copyright from "@/components/ui/Copyright";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
-// const icons = { github: FaGithub, linkedin: FaLinkedin, email: Mail };
 import { site } from "@/data/site";
 
 const icons: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -14,11 +14,13 @@ const icons: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export default function LeftPanel() {
   return (
-    <div className="flex h-full flex-col gap-10">
-      {/* TOP: photo, bio, socials (design this freely) */}
-      <section className="relative py-10 lg:flex-1 border border-neutral-700 p-6 lg:pt-20 pb-20 lg:pb-0 pt-5 mt-10">
+    <div className="flex flex-col lg:h-full">
+      {/* Screen 1 (desktop): photo, bio, socials. Exactly one viewport tall */}
+      <div className="pt-10 lg:h-screen lg:pb-10">
+      <section className="relative h-full overflow-y-auto border border-neutral-700 p-6 pb-20 pt-5 lg:pt-20">
         {/* Replace with <Image src="/images/me.jpg" ... /> when you have a photo */}
         <Copyright />
+        <ThemeToggle className="absolute right-4 top-4" />
         <div className="mt-5 lg:mt-16 size-32 rounded-full bg-neutral-800" />
 
         <h1 className="mt-6 text-3xl font-bold">{site.name}</h1>
@@ -36,7 +38,7 @@ export default function LeftPanel() {
                 href={url}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-2 text-neutral-300 hover:text-white"
+                className="flex items-center gap-2 text-neutral-300 hover:text-neutral-50"
               >
                 <Icon className="size-5" />
                 <span className="capitalize">{name}</span>
@@ -46,9 +48,10 @@ export default function LeftPanel() {
         })}
       </ul>
       </section>
+      </div>
 
-      {/* BOTTOM: Nova chat. One full screen tall on desktop */}
-      <section className="h-[70dvh] min-h-[24rem] pb-6 lg:h-screen lg:py-6">
+      {/* Screen 2 (desktop): Nova chat, exactly one viewport tall */}
+      <section className="h-[70dvh] min-h-[24rem] py-6 lg:h-screen">
         <NovaChat />
       </section>
     </div>

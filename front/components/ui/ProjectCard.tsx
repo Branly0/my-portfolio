@@ -1,16 +1,24 @@
 import Image from "next/image";
+import { ImageIcon } from "lucide-react";
 import type { Project } from "@/data/projects";
 
 export default function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900">
-      <div className="relative aspect-video">
-        <Image
-          src={project.image}
-          alt={project.title}
-          fill
-          className="object-cover"
-        />
+      <div className="relative aspect-video bg-neutral-800/60">
+        {project.image ? (
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            sizes="(min-width: 640px) 50vw, 100vw"
+            className="object-cover"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center text-neutral-600">
+            <ImageIcon className="size-10" />
+          </div>
+        )}
       </div>
       <div className="p-5">
         <h3 className="text-lg font-semibold">{project.title}</h3>

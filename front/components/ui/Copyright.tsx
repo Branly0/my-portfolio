@@ -1,5 +1,4 @@
 // components/ui/Copyright.tsx
-import { site } from "@/data/site";
 
 export default async function Copyright() {
   "use cache";
