@@ -17,6 +17,22 @@ export default function ProjectCard({ project }: { project: Project }) {
               className="size-24 drop-shadow-lg transition duration-300 group-hover:scale-105"
             />
           </div>
+        ) : project.image && project.imageType === "chart" ? (
+          <a
+            href={project.image}
+            target="_blank"
+            rel="noreferrer"
+            title="Open full size"
+            className="block h-full bg-white p-2"
+          >
+            <Image
+              src={project.image}
+              alt={`${project.title}: results chart`}
+              fill
+              sizes="(min-width: 640px) 50vw, 100vw"
+              className="object-contain p-2 transition duration-300 group-hover:scale-[1.02]"
+            />
+          </a>
         ) : project.image ? (
           <Image
             src={project.image}
