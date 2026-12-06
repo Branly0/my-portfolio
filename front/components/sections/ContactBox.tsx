@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, Copy, Mail, Send } from "lucide-react";
 import { site } from "@/data/site";
 
@@ -9,6 +9,14 @@ const SUBJECT = "Hello from your portfolio";
 export default function ContactBox() {
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
+  const [opened, setOpened] = useState(false);
+
+  // Reset the "Opening your mail app" confirmation after a few seconds.
+  useEffect(() => {
+    if (!opened) return;
+    const t = setTimeout(() => setOpened(false), 3000);
+    return () => clearTimeout(t);
+  }, [opened]);
 
   // Opens the visitor's own mail app with my address, a subject and their message already filled in.
   // They review it there and press send themselves.
@@ -17,6 +25,7 @@ export default function ContactBox() {
     if (!body) return;
     const params = `subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(body)}`;
     window.location.href = `mailto:${site.email}?${params}`;
+    setOpened(true);
   }
 
   // Fallback for visitors with no mail app set up (common with webmail users on desktop).
@@ -67,10 +76,24 @@ export default function ContactBox() {
             type="button"
             onClick={openMailApp}
             disabled={!message.trim()}
-            className="flex items-center gap-2 rounded-lg bg-neutral-200 px-5 py-2.5 text-sm font-semibold text-neutral-950 transition hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-40"
+            aria-live="polite"
+            className={`group flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold transition duration-150 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 ${
+              opened
+                ? "bg-green-600 text-white"
+                : "bg-neutral-200 text-neutral-950 hover:bg-neutral-50 active:bg-neutral-400"
+            }`}
           >
-            <Send className="size-4" />
-            Open in my mail app
+            {opened ? (
+              <>
+                <Check className="size-4" />
+                Opening your mail app…
+              </>
+            ) : (
+              <>
+                <Send className="size-4 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-active:translate-x-1" />
+                Open in my mail app
+              </>
+            )}
           </button>
         </div>
       </div>

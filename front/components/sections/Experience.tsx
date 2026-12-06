@@ -1,3 +1,4 @@
+import CvDownload from "@/components/ui/CvDownload";
 import { experience, type Position } from "@/data/experience";
 
 const badgeStyles: Record<Position, string> = {
@@ -75,6 +76,8 @@ export default function Experience() {
           })}
         </ol>
       </div>
+
+      <CvDownload className="mt-8 ml-9" />
     </section>
   );
 }
