@@ -1,12 +1,23 @@
 import Image from "next/image";
-import { ImageIcon } from "lucide-react";
+import { ArrowUpRight, ImageIcon } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 import type { Project } from "@/data/projects";
 
 export default function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900">
+    <article className="group overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900">
       <div className="relative aspect-video bg-neutral-800/60">
-        {project.image ? (
+        {project.image && project.imageType === "logo" ? (
+          <div className="flex h-full items-center justify-center">
+            <Image
+              src={project.image}
+              alt={`${project.title} logo`}
+              width={96}
+              height={96}
+              className="size-24 drop-shadow-lg transition duration-300 group-hover:scale-105"
+            />
+          </div>
+        ) : project.image ? (
           <Image
             src={project.image}
             alt={project.title}
@@ -33,14 +44,31 @@ export default function ProjectCard({ project }: { project: Project }) {
             </li>
           ))}
         </ul>
-        <div className="mt-5 flex gap-4 text-sm font-medium">
+        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
           {project.live && (
-            <a href={project.live} target="_blank" rel="noreferrer" className="text-blue-400 hover:underline">
-              Live demo
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noreferrer"
+              className="group/link flex items-center gap-2 text-blue-400 hover:underline"
+            >
+              {/* Pulsing green dot: "this is live, you can use it now" */}
+              <span className="relative flex size-2" aria-hidden>
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-green-400 opacity-75" />
+                <span className="relative inline-flex size-2 rounded-full bg-green-500" />
+              </span>
+              {project.liveLabel ?? "Live demo"}
+              <ArrowUpRight className="size-3.5 transition group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
             </a>
           )}
           {project.repo && (
-            <a href={project.repo} target="_blank" rel="noreferrer" className="text-neutral-300 hover:underline">
+            <a
+              href={project.repo}
+              target="_blank"
+              rel="noreferrer"
+              className="flex items-center gap-2 text-neutral-300 hover:text-neutral-50 hover:underline"
+            >
+              <FaGithub className="size-4" aria-hidden />
               Code
             </a>
           )}

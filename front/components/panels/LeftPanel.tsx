@@ -1,3 +1,4 @@
+import Image from "next/image";
 import NovaChat from "@/components/panels/NovaChat";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { Mail, Link as LinkIcon } from "lucide-react";
@@ -18,10 +19,16 @@ export default function LeftPanel() {
       {/* Screen 1 (desktop): photo, bio, socials. Exactly one viewport tall */}
       <div className="pt-10 lg:h-screen lg:pb-10">
       <section className="relative h-full overflow-y-auto border border-neutral-700 p-6 pb-20 pt-5 lg:pt-20">
-        {/* Replace with <Image src="/images/me.jpg" ... /> when you have a photo */}
         <Copyright />
         <ThemeToggle className="absolute right-4 top-4" />
-        <div className="mt-5 lg:mt-16 size-32 rounded-full bg-neutral-800" />
+        <Image
+          src={site.photo}
+          alt={`Photo of ${site.name}`}
+          width={256}
+          height={256}
+          priority
+          className="mt-5 size-32 rounded-full object-cover ring-2 ring-neutral-700 lg:mt-16"
+        />
 
         <h1 className="mt-6 text-3xl font-bold">{site.name}</h1>
         <p className="mt-6 text-neutral-400">{site.description}</p>
