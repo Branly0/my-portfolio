@@ -21,7 +21,7 @@ export default function LeftPanel() {
         />
 
         <h1 className="mt-6 text-3xl font-bold">{site.name}</h1>
-        <p className="mt-6 text-neutral-400">{site.description}</p>
+        <p className="mt-6 text-neutral-400">{site.tagline}</p>
         <p className="mt-4 text-sm leading-relaxed text-neutral-300">
           {site.bio}
         </p>
