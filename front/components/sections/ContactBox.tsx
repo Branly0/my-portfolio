@@ -31,7 +31,7 @@ export default function ContactBox() {
   }
 
   return (
-    <section>
+    <section id="contact" className="scroll-mt-10">
       <h2 className="flex items-center gap-3 text-sm font-semibold text-neutral-400">
         <Mail className="size-5" />
         Mail Me

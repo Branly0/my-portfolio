@@ -2,6 +2,7 @@ import ContactBox from "@/components/sections/ContactBox";
 import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
 import Experience from "@/components/sections/Experience";
+import Footer from "@/components/sections/Footer";
 
 export default function RightPanel() {
   return (
@@ -10,6 +11,7 @@ export default function RightPanel() {
       <Projects />
       <Skills />
       <Experience />
+      <Footer />
     </div>
   );
 }

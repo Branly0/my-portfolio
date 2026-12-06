@@ -1,17 +1,8 @@
 import Image from "next/image";
 import NovaChat from "@/components/panels/NovaChat";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { Mail, Link as LinkIcon } from "lucide-react";
-import Copyright from "@/components/ui/Copyright";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-
+import { socialIcon } from "@/components/ui/socialIcons";
 import { site } from "@/data/site";
-
-const icons: Record<string, React.ComponentType<{ className?: string }>> = {
-  github: FaGithub,
-  linkedin: FaLinkedin,
-  email: Mail,
-};
 
 export default function LeftPanel() {
   return (
@@ -19,7 +10,6 @@ export default function LeftPanel() {
       {/* Screen 1 (desktop): photo, bio, socials. Exactly one viewport tall */}
       <div className="pt-10 lg:h-screen lg:pb-10">
       <section className="relative h-full overflow-y-auto border border-neutral-700 p-6 pb-20 pt-5 lg:pt-20">
-        <Copyright />
         <ThemeToggle className="absolute right-4 top-4" />
         <Image
           src={site.photo}
@@ -38,7 +28,7 @@ export default function LeftPanel() {
 
         <ul className="absolute bottom-6 right-6 mt-6 flex flex-wrap gap-4 text-sm">
         {Object.entries(site.socials).map(([name, url]) => {
-          const Icon = icons[name] ?? LinkIcon;
+          const Icon = socialIcon(name);
           return (
             <li key={name}>
               <a
