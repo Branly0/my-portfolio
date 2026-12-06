@@ -29,8 +29,9 @@ export const experience: Experience[] = [
     role: "Founder",
     position: "Founder",
     org: "Neanx",
-    summary: "Co-founded our own startup, Neanx, and have been building it since 2024.",
-    tags: ["Entrepreneurship", "Leadership"],
+    summary:
+      "Co-founded Neanx, a tech startup built to drive innovation and help businesses scale digitally. Building it since 2024.",
+    tags: ["Entrepreneurship", "Leadership", "Innovation"],
   },
   {
     period: "March 2025",

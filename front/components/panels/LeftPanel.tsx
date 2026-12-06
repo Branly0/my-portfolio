@@ -9,7 +9,7 @@ export default function LeftPanel() {
     <div className="flex flex-col lg:h-full">
       {/* Screen 1 (desktop): photo, bio, socials. Exactly one viewport tall */}
       <div className="pt-10 lg:h-screen lg:pb-10">
-      <section className="relative h-full overflow-y-auto border border-neutral-700 p-6 pb-20 pt-5 lg:pt-20">
+      <section className="relative h-full overflow-y-auto rounded-xl border border-neutral-700 p-6 pb-20 pt-5 lg:pt-20">
         <ThemeToggle className="absolute right-4 top-4" />
         <Image
           src={site.photo}
