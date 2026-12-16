@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, Copy, Mail, Send } from "lucide-react";
+import { useSeason } from "@/components/seasonal/useSeason";
 import { site } from "@/data/site";
 
 const SUBJECT = "Hello from your portfolio";
@@ -10,6 +11,7 @@ export default function ContactBox() {
   const [message, setMessage] = useState("");
   const [copied, setCopied] = useState(false);
   const [opened, setOpened] = useState(false);
+  const season = useSeason();
 
   // Reset the "Opening your mail app" confirmation after a few seconds.
   useEffect(() => {
@@ -58,7 +60,7 @@ export default function ContactBox() {
             if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) openMailApp();
           }}
           maxLength={1500}
-          placeholder="Hi there, let's chat"
+          placeholder={season === "christmas" ? "Hi there, Merry Christmas! Let's chat" : "Hi there, let's chat"}
           className="h-[30vh] min-h-40 w-full resize-none bg-transparent p-4 text-sm outline-none placeholder:text-neutral-500"
         />
 

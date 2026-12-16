@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Bot } from "lucide-react";
+import { useSeason } from "@/components/seasonal/useSeason";
 
 type Msg = { role: "user" | "nova"; text: string; error?: boolean };
 type Status = "checking" | "online" | "offline";
@@ -17,9 +18,13 @@ async function ping(): Promise<boolean> {
 
 export default function NovaChat() {
   const [status, setStatus] = useState<Status>("checking");
-  const [messages, setMessages] = useState<Msg[]>([
-    { role: "nova", text: "Hi, I'm Nova. Ask me anything about my creator." },
-  ]);
+  const season = useSeason();
+  // The greeting is shown first but not stored in `messages`, so it can follow the season.
+  const greeting =
+    season === "christmas"
+      ? "Hi, I'm Nova. Merry Christmas! Ask me anything about my creator."
+      : "Hi, I'm Nova. Ask me anything about my creator.";
+  const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -86,7 +91,11 @@ export default function NovaChat() {
               status === "checking" ? "animate-pulse bg-amber-400" : "bg-neutral-500"
             }`}
           />
-          {status === "checking" ? "Waking Nova up..." : "Nova is offline for now"}
+          {status === "checking"
+            ? "Waking Nova up..."
+            : season === "christmas"
+              ? "Nova is on a little Christmas break"
+              : "Nova is offline for now"}
         </div>
 
         {status === "offline" && (
@@ -114,6 +123,9 @@ export default function NovaChat() {
       </div>
 
       <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3 lg:p-4">
+        <div className="max-w-[85%] break-words rounded-lg bg-neutral-50/10 px-3 py-2 text-sm text-neutral-200">
+          {greeting}
+        </div>
         {messages.map((m, i) => (
           <div
             key={i}

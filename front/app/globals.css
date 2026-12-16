@@ -30,3 +30,17 @@ html.light {
   --color-neutral-900: oklch(97% 0 none);
   --color-neutral-950: oklch(98.5% 0 none);
 }
+
+/* Seasonal themes (components/seasonal) */
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes hat-drop {
+  from { transform: translateY(-16px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

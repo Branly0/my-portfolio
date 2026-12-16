@@ -1,4 +1,5 @@
 import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
+import SeasonalNote from "@/components/seasonal/SeasonalNote";
 import Copyright from "@/components/ui/Copyright";
 import { socialIcon } from "@/components/ui/socialIcons";
 import { site } from "@/data/site";
@@ -31,6 +32,7 @@ export default function Footer() {
       {/* Bottom bar */}
       <div className="mt-10 flex flex-col-reverse gap-6 border-t border-neutral-800/60 py-6 text-sm text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
+          <SeasonalNote />
           <Copyright />
           <p className="text-xs">Built with Next.js &amp; Tailwind CSS.</p>
         </div>

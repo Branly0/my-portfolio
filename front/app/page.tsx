@@ -1,5 +1,6 @@
 import LeftPanel from "@/components/panels/LeftPanel";
 import RightPanel from "@/components/panels/RightPanel";
+import SeasonalEffects from "@/components/seasonal/SeasonalEffects";
 import { site } from "@/data/site";
 import { skillGroups } from "@/data/skills";
 import { siteUrl } from "@/lib/siteUrl";
@@ -48,6 +49,7 @@ export default function Home() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      <SeasonalEffects />
       <div
         id="top"
         className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[400px_1fr] xl:grid-cols-[440px_1fr] lg:px-8"
